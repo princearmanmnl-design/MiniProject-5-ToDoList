@@ -1,0 +1,203 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Poppins,serif;
+    overflow-x: hidden;
+}
+
+:root{
+    --dark-blue:#365b6d;
+    --blue:#289dd2;
+    --white: #f7f7f7;
+    --gray: #f2f1eb;
+    --green: #41c1ba;
+
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url(Untitled\ design.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.mainBox{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-direction: column;
+    background-color: var(--gray);
+    border: 2px solid var(--white);
+    border-radius: 16px;
+    height: auto;
+    padding:25px;
+    gap:10px;
+    width: 470px;
+    max-height: 80vh;
+    box-sizing: border-box;
+    
+}
+
+.header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-size: large;
+    font-weight: 600;
+    color:var(--dark-blue);
+}
+
+.inputs{
+    margin: 10px 0 10px 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 4px;
+}
+
+#inputTask{
+    width: 70%;
+    border-top-left-radius: 10px;
+    height: 30px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.addTaskBtn{
+    padding: 3px 8px;
+    cursor: pointer;
+    color: var(--dark-blue);
+    font-weight: 600;
+    font-size: .9rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 1.5px solid var(--dark-blue);
+    border-bottom-right-radius: 10px;
+    background-color: var(--white);
+    transition: all 0.2s ease;
+}
+
+.addTaskBtn:hover{
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    background:  linear-gradient(180deg,var(--blue),var(--green));
+    color:var(--white);
+}
+
+.control{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.clearTask{
+    padding: 2px 5px;
+    cursor: pointer;
+    color: var(--dark-blue);
+    font-weight: 600;
+    font-size: .9rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 1.5px solid var(--dark-blue);
+    border-radius: 6px;
+    background-color: var(--white);
+    transition: all 0.3s ease;
+}
+.clearTask:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    background:  linear-gradient(180deg,var(--blue),red);
+    color: var(--white);
+}
+/*--------------------------------------------------------------------------*/
+.taskList{
+    list-style: none;
+    padding: 8px;
+    margin: 0;
+    width: 100%;
+    max-height: 320px;  
+    overflow-y: auto;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: var(--gray);
+    border: 1px solid var(--white);
+}
+
+.taskList::-webkit-scrollbar { width: 10px; }
+.taskList::-webkit-scrollbar-track { background: transparent; }
+.taskList::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,var(--blue),var(--green));
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+} 
+
+.taskItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    align-items: flex-start;
+    width: 100%;
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid var(--green);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.taskLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.taskText {
+    font-size: 15px;
+    color: var(--dark-blue);
+    font-weight: 500;
+    line-height: 1.2;
+    flex-grow: 1;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-y: hidden;
+}
+
+.taskDone {
+    width: 18px;
+    height: 18px;
+    accent-color: linear-gradient(180deg,var(--blue),var(--green));
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.deleteBtn {
+    background:  linear-gradient(180deg,var(--blue),var(--green));
+    color: var(--white);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: transform .12s ease, background-color .12s ease;
+} 
+
+.deleteBtn:hover {
+    transform: translateY(-1px);
+    background:  linear-gradient(180deg,var(--dark-blue),var(--green));
+    color: rgb(6, 255, 193);
+}
+
+.taskItem.done { opacity: 0.7; }
+.taskItem.done .taskText { text-decoration: line-through; opacity: .6; }
